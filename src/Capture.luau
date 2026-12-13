@@ -1,5 +1,5 @@
 local VERSION = "0.1.0"
-local DEFAULT_API = "https://api.playearn.dev"
+local DEFAULT_API = "https://api.playtoken.io"
 local MAX_BATCH = 50
 local MAX_QUEUE = 500
 local MAX_NAME_LENGTH = 100

@@ -1,6 +1,6 @@
-# Play.Earn for Roblox Studio
+# PlayToken for Roblox Studio
 
-This MIT-licensed Luau SDK supports Play.Earn Test Capture during Roblox Studio playtests. Use the [latest GitHub release](https://github.com/piksi-world/playearn-roblox-sdk/releases/latest) to download the versioned `.rbxmx` model and checksum.
+This MIT-licensed Luau SDK supports PlayToken Test Capture during Roblox Studio playtests. Use the [latest GitHub release](https://github.com/playtokenorg/playtoken-roblox-sdk/releases/latest) to download the versioned `.rbxmx` model and checksum.
 
 1. In Explorer, right-click **ServerScriptService**, choose **Insert from File**, and select the downloaded model.
 2. Check that the `PlayEarn` ModuleScript is under `ServerScriptService`. In **File > Experience Settings > Security**, enable **Allow HTTP Requests**.
@@ -8,7 +8,7 @@ This MIT-licensed Luau SDK supports Play.Earn Test Capture during Roblox Studio 
 
 To install from source, create the `PlayEarn` ModuleScript from `src/init.luau` and give it a child ModuleScript called `Capture` from `src/Capture.luau`.
 
-Create a Test Capture in the Play.Earn dashboard for the same channel as your Test publishable key. Pair from a server Script using the one-use code.
+Create a Test Capture in the PlayToken dashboard for the same channel as your Test publishable key. Pair from a server Script using the one-use code.
 
 ```luau
 local ServerScriptService = game:GetService("ServerScriptService")
@@ -42,7 +42,7 @@ Pair and flush yield on their calling thread. `track` returns an event ID or `ni
 
 The queue holds 500 events, including the active batch. At capacity it drops the oldest waiting event. The protocol caps batches at 50. This SDK flushes in batches of 20, on reaching 20 events or after 10 seconds, with one events request in flight. Requests have a 30-second timeout. Retryable event failures get up to eight attempts per delivery window with full jitter capped at 30 seconds. The server's `Retry-After` takes precedence. A 426 stops all sends from this instance. The queue and capture token are memory-only and disappear when Studio stops the server.
 
-`new` can return `nil` with `studio_only`, `invalid_key` or `invalid_url`. Pair and flush return a table with `ok` and either `value` or `code` and `status`. Local failures include `invalid_session_state`, `invalid_code`, `invalid_response`, `network_error`, `busy` and `disabled`. Optional `debug = true` logs dropped input without printing payloads or credentials. Omit `apiBaseUrl` to use the `https://api.playearn.dev` placeholder. Supply your assigned HTTPS origin. Plain HTTP is limited to explicit localhost or 127.0.0.1 ports.
+`new` can return `nil` with `studio_only`, `invalid_key` or `invalid_url`. Pair and flush return a table with `ok` and either `value` or `code` and `status`. Local failures include `invalid_session_state`, `invalid_code`, `invalid_response`, `network_error`, `busy` and `disabled`. Optional `debug = true` logs dropped input without printing payloads or credentials. Omit `apiBaseUrl` to use the `https://api.playtoken.io` placeholder. Supply your assigned HTTPS origin. Plain HTTP is limited to explicit localhost or 127.0.0.1 ports.
 
 Call `stopTestCapture()` to clear the pairing and pending events. Stop the run in the dashboard to revoke its capture token. `setEnabled(false)` clears pending events and pauses sends. `shutdown()` ends the instance without waiting for a send.
 
