@@ -3,20 +3,20 @@
 This MIT-licensed Luau SDK supports PlayToken Test Capture during Roblox Studio playtests. Use the [latest GitHub release](https://github.com/playtokenorg/playtoken-roblox-sdk/releases/latest) to download the versioned `.rbxmx` model and checksum.
 
 1. In Explorer, right-click **ServerScriptService**, choose **Insert from File**, and select the downloaded model.
-2. Check that the `PlayEarn` ModuleScript is under `ServerScriptService`. In **File > Experience Settings > Security**, enable **Allow HTTP Requests**.
-3. To upgrade, replace the `PlayEarn` ModuleScript and its children with the model from the new release. Keep the gameplay scripts that call it, then run a Studio playtest.
+2. Check that the `PlayToken` ModuleScript is under `ServerScriptService`. In **File > Experience Settings > Security**, enable **Allow HTTP Requests**.
+3. To upgrade, replace the `PlayToken` ModuleScript and its children with the model from the new release. Keep the gameplay scripts that call it, then run a Studio playtest.
 
-To install from source, create the `PlayEarn` ModuleScript from `src/init.luau` and give it a child ModuleScript called `Capture` from `src/Capture.luau`.
+To install from source, create the `PlayToken` ModuleScript from `src/init.luau` and give it a child ModuleScript called `Capture` from `src/Capture.luau`.
 
 Create a Test Capture in the PlayToken dashboard for the same channel as your Test publishable key. Pair from a server Script using the one-use code.
 
 ```luau
 local ServerScriptService = game:GetService("ServerScriptService")
-local PlayEarn = require(ServerScriptService.PlayEarn)
+local PlayToken = require(ServerScriptService.PlayToken)
 
-local capture, err = PlayEarn.new({
+local capture, err = PlayToken.new({
 	apiBaseUrl = "https://api.example.com",
-	publishableKey = "pe_pk_test_REPLACE_ME",
+	publishableKey = "pt_pk_test_REPLACE_ME",
 })
 if not capture then
 	warn(err)

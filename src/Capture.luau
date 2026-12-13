@@ -1,4 +1,4 @@
-local VERSION = "0.1.0"
+local VERSION = "0.2.0"
 local DEFAULT_API = "https://api.playtoken.io"
 local MAX_BATCH = 50
 local MAX_QUEUE = 500
@@ -58,7 +58,7 @@ end
 
 function Capture.new(options, runtime)
 	if type(options) ~= "table" or type(options.publishableKey) ~= "string"
-		or not options.publishableKey:match("^pe_pk_test_[%w_-]+$") then
+		or not options.publishableKey:match("^pt_pk_test_[%w_-]+$") then
 		return nil, "invalid_key"
 	end
 	local baseURL = options.apiBaseUrl or DEFAULT_API
@@ -106,10 +106,10 @@ function Capture:_request(path, body, auth, delivery, generation, attempts)
 		local span = runtime.guid():lower():gsub("-", ""):sub(1, 16)
 		local headers = table.clone(auth)
 		headers["Content-Type"] = "application/json"
-		headers["PlayEarn-Client"] = "roblox/" .. VERSION .. "; platform=studio"
-		headers["PlayEarn-Request-Id"] = delivery.id
-		headers["PlayEarn-Attempt"] = tostring(delivery.attempts)
-		headers["PlayEarn-Sent-At"] = sentAt
+		headers["PlayToken-Client"] = "roblox/" .. VERSION .. "; platform=studio"
+		headers["PlayToken-Request-Id"] = delivery.id
+		headers["PlayToken-Attempt"] = tostring(delivery.attempts)
+		headers["PlayToken-Sent-At"] = sentAt
 		headers.traceparent = "00-" .. trace .. "-" .. span .. "-01"
 		local encoded, payload = pcall(runtime.encode, body)
 		if not encoded then
@@ -184,7 +184,7 @@ function Capture:startTestCapture(code)
 	self._pairing = true
 	local generation = self._generation
 	local response = self:_request("/v1/sdk/capture/pair", { code = code },
-		{ ["PlayEarn-Key"] = self._key }, { id = self:_uuid(), attempts = 0 }, generation, 1)
+		{ ["PlayToken-Key"] = self._key }, { id = self:_uuid(), attempts = 0 }, generation, 1)
 	self._pairing = false
 	if not response.ok then
 		return response
@@ -361,7 +361,7 @@ end
 
 function Capture:_log(message)
 	if self._debug then
-		print("PlayEarn: " .. message)
+		print("PlayToken: " .. message)
 	end
 end
 

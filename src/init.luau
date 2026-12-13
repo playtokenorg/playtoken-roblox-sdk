@@ -2,9 +2,9 @@ local HttpService = game:GetService("HttpService")
 local RunService = game:GetService("RunService")
 local Capture = require(script.Capture)
 
-local PlayEarn = {}
+local PlayToken = {}
 
-function PlayEarn.new(options)
+function PlayToken.new(options)
 	if not RunService:IsServer() or not RunService:IsStudio() then
 		return nil, "studio_only"
 	end
@@ -32,4 +32,4 @@ function PlayEarn.new(options)
 	})
 end
 
-return table.freeze(PlayEarn)
+return table.freeze(PlayToken)
