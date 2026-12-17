@@ -1,4 +1,4 @@
-local VERSION = "0.2.0"
+local VERSION = "0.3.0"
 local DEFAULT_API = "https://api.playtoken.io"
 local MAX_BATCH = 50
 local MAX_QUEUE = 500

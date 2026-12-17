@@ -9,9 +9,11 @@ function PlayToken.new(options)
 		return nil, "studio_only"
 	end
 	return Capture.new(options, {
-		request = function(request)
-			return HttpService:RequestAsync(request)
-		end,
+		request = if type(options) == "table" and type(options.request) == "function"
+			then options.request
+			else function(request)
+				return HttpService:RequestAsync(request)
+			end,
 		encode = function(value)
 			return HttpService:JSONEncode(value)
 		end,
