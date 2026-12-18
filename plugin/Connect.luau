@@ -20,10 +20,10 @@ function Connect:poll()
 	local status, body = self.request(self.api .. "/v1/editor/connect/poll", self.token)
 	if status == 200 then
 		return "approved", body
-	elseif status == 409 or status == 429 then
-		return "waiting"
+	elseif status == 401 or status == 403 then
+		return "failed", status
 	end
-	return "failed", status
+	return "waiting"
 end
 
 function Connect:firstEvent()

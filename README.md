@@ -10,6 +10,8 @@ To install from source, create the `PlayToken` ModuleScript from `src/init.luau`
 
 To connect without copying keys, install the PlayToken Studio plugin and click **Connect PlayToken** in the **Plugins** tab. The panel shows a code and a page to open in your browser. Sign in, check the code, pick or create the game and click **Approve**. The plugin then adds the `PlayToken` module, a `PlayTokenConfig` module with the Test publishable key and a `PlayTokenAutoStart` script to `ServerScriptService`. During a playtest the plugin sends the test events for `PlayTokenAutoStart`, so **Allow HTTP Requests** can stay off: Studio does not let plugins change that setting, and the plugin forwards only requests to the PlayToken capture endpoints. The one-use capture code stays in the plugin's settings, never in the place. Press Play: `PlayTokenAutoStart` pairs, sends `session_start` and sets `shared.PlayToken` for your server scripts, and the panel shows **Connected** when the first event arrives.
 
+Connect gives Roblox Studio only the Test key. PlayToken runs only in Studio, so a published place sends nothing to PlayToken. Roblox has no Live key or build warning.
+
 To pair by hand instead, create a Test Capture in the PlayToken dashboard for the same channel as your Test publishable key. Pair from a server Script using the one-use code.
 
 ```luau
